@@ -19,26 +19,27 @@ const LowerKubernetesSection: React.FC = () => {
     const { data } = UsePodUsage(selectedNamespace)
     const { data: podsDetails } = useResources("pods", selectedNamespace, selectedProvider, selectedEnvironment)
     const reducedPodDetailsData = reducedPodDetails(podsDetails.rows)
+
     return (
-        <Grid container spacing={2} sx={{ mb: 2 }}>
-            <Grid size={{ xs: 12, lg: 2.5 }}>
+        <Grid container spacing={2} sx={{ mb: 2, minWidth: 0 }}>
+            <Grid size={{ xs: 12, md: 6, xl: 3 }} sx={{ minWidth: 0 }}>
                 <PodStatusChart data={reducedPodDetailsData} />
             </Grid>
-            <Grid size={{ xs: 12, lg: 2.5 }}>
-                <CustomLineChart
-                    data={data}
-                    type="cpu"
-                />
+
+            <Grid size={{ xs: 12, md: 6, xl: 3 }} sx={{ minWidth: 0 }}>
+                <CustomLineChart data={data} type="cpu" />
             </Grid>
-            <Grid size={{ xs: 12, lg: 2.5 }}>
-                <CustomLineChart
-                    data={data}
-                    type="memory"
-                />
+
+            <Grid size={{ xs: 12, md: 6, xl: 3 }} sx={{ minWidth: 0 }}>
+                <CustomLineChart data={data} type="memory" />
             </Grid>
-            <Grid size={{ xs: 12, lg: 4.5 }}><RecentEvents /></Grid>
+
+            <Grid size={{ xs: 12, md: 6, xl: 3 }} sx={{ minWidth: 0 }}>
+                <RecentEvents />
+            </Grid>
         </Grid>
-    )
+    );
+
 }
 
 export default LowerKubernetesSection

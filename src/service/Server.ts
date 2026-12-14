@@ -25,8 +25,6 @@ export default class Server {
         hasRetried: boolean = false
     ): Promise<T> {
         try {
-            const accessToken = Cookies.get("x-access-token");
-
             const response = await axios({
                 method,
                 url: `${this.BASE_URL}${endpoint}`,
@@ -36,7 +34,6 @@ export default class Server {
                     ...(data instanceof FormData
                         ? {}
                         : { "Content-Type": "application/json" }),
-                    "x-access-token": accessToken || "",
                 },
                 withCredentials: true,
             });

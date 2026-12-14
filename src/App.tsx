@@ -1,6 +1,4 @@
-
 import { useEffect } from "react";
-import { Toaster } from "react-hot-toast";
 import AppRoutes from "./routes";
 import useAuthStore from "./helper/infostore";
 import Server from "./service/Server";
@@ -19,32 +17,40 @@ const App: React.FC = () => {
   );
 
   useEffect(() => {
+    let active = true;
+
     const initialiseAuth = async () => {
       try {
         await Server.userProfile();
-        setAuthenticated(true);
+
+        if (active) {
+          setAuthenticated(true);
+        }
       } catch (error) {
-        console.error("Authentication initialization failed:", error);
-        setAuthenticated(false);
+        console.error("Auth initialisation failed:", error);
+
+        if (active) {
+          setAuthenticated(false);
+        }
       } finally {
-        setLoading(false);
+        if (active) {
+          setLoading(false);
+        }
       }
     };
 
     initialiseAuth();
+
+    return () => {
+      active = false;
+    };
   }, [setAuthenticated, setLoading]);
 
-  return (
-    <>
-      <Toaster position="top-right" reverseOrder={false} />
+  if (isLoading) {
+    return <div>Checking authentication...</div>;
+  }
 
-      {isLoading ? (
-        <div>Checking authentication...</div>
-      ) : (
-        <AppRoutes />
-      )}
-    </>
-  );
+  return <AppRoutes />;
 };
 
 export default App;

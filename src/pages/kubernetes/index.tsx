@@ -268,12 +268,34 @@ const Kubernetes: React.FC = () => {
                 display: "flex",
                 flexDirection: "column",
                 height: "100%",
+                minHeight: 0,
                 color: "#e5e7eb",
                 background:
                     "radial-gradient(circle at top left, #10233f 0%, #07111f 38%, #050b14 100%)",
                 p: { xs: 2, md: 3 },
                 gap: 2,
-                overflow: "hidden",
+                overflowX: "hidden",
+                overflowY: "auto",
+
+                "&::-webkit-scrollbar": {
+                    width: "7px",
+                },
+
+                "&::-webkit-scrollbar-track": {
+                    background: "rgba(255,255,255,0.04)",
+                    borderRadius: "10px",
+                },
+
+                "&::-webkit-scrollbar-thumb": {
+                    background: "rgba(148,163,184,0.35)",
+                    borderRadius: "10px",
+                    "&:hover": {
+                        background: "rgba(148,163,184,0.6)",
+                    },
+                },
+
+                scrollbarWidth: "thin",
+                scrollbarColor: "rgba(148,163,184,0.4) transparent",
             }}
         >
             {/* Tab content */}

@@ -1,16 +1,76 @@
-/* src/styles/index.css */
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+/* Global application reset */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
 }
 
-html, body, #root {
-  height: 100%;
+html {
+    width: 100%;
+    min-width: 0;
+    min-height: 100%;
+    font-size: 16px;
 }
 
 body {
-  margin: 0;
-  font-family: sans-serif;
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+    margin: 0;
+    font-family: Inter, sans-serif;
+    overflow-x: hidden;
+}
+
+#root {
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
+}
+
+/* Prevent flex and grid children from forcing page overflow */
+.MuiBox-root,
+.MuiGrid-root,
+.MuiPaper-root,
+.MuiCard-root {
+    min-width: 0;
+}
+
+/* Make media responsive */
+img,
+svg,
+canvas,
+video {
+    max-width: 100%;
+}
+
+/* Tables can scroll inside their own containers */
+table {
+    max-width: 100%;
+}
+
+/* Responsive text wrapping */
+.MuiTypography-root,
+.MuiButton-root {
+    overflow-wrap: anywhere;
+}
+
+/* Smaller desktop and tablet screens */
+@media (max-width: 1200px) {
+    html {
+        font-size: 15px;
+    }
+}
+
+/* Tablet and mobile */
+@media (max-width: 768px) {
+    html {
+        font-size: 14px;
+    }
+
+    body {
+        overflow-x: hidden;
+    }
 }
