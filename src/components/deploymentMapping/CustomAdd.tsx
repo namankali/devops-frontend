@@ -16,6 +16,7 @@ import {
     Select,
     Stack,
     Typography,
+    useTheme,
 } from "@mui/material";
 import type { SelectChangeEvent } from "@mui/material";
 import { Plus, Trash2, X } from "lucide-react";
@@ -100,6 +101,7 @@ const AddDeploymentMappingDialog = ({
     onClose,
     onSave,
 }: AddDeploymentMappingDialogProps) => {
+    const theme = useTheme()
     const [formData, setFormData] =
         useState<DeploymentMappingFormData>({
             repositories: [],
@@ -329,6 +331,7 @@ const AddDeploymentMappingDialog = ({
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "space-between",
+                    fontSize: theme.typography.h5.fontSize
                 }}
             >
                 Add Deployment Mapping

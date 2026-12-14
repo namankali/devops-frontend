@@ -113,6 +113,8 @@ const ProfileSection: React.FC<Props> = ({ userProfile }) => {
             await Server.signout();
 
             // CLEAR TOKEN EVERYWHERE
+            console.log("Removing authentication cookies 1");
+            
             Cookies.remove("x-access-token");
             localStorage.removeItem("login info");
             localStorage.removeItem("tabName");

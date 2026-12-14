@@ -1,5 +1,5 @@
 // useResourceDetails.ts
-import { useQuery } from "@tanstack/react-query";
+import { useAppQuery } from "./useAppQuery";
 import Server from "../service/Server";
 
 export const useResourceDetails = (
@@ -9,7 +9,7 @@ export const useResourceDetails = (
     provider?: string,
     environment?: string
 ) => {
-    return useQuery({
+    return useAppQuery({
         queryKey: ["resource-details", resource, namespace, name],
         queryFn: async () => {
             const res = await Server.fetchResourceSpecificDetails(

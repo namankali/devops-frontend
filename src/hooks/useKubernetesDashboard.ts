@@ -1,4 +1,4 @@
-import { useQuery } from "@tanstack/react-query"
+import { useAppQuery } from "./useAppQuery"
 import Server from "../service/Server"
 
 export const useKubernetesDashboard = (clusterName?: string) => {
@@ -6,7 +6,7 @@ export const useKubernetesDashboard = (clusterName?: string) => {
     const selectedCluster =
         clusterName?.trim() || undefined;
 
-    return useQuery({
+    return useAppQuery({
         queryKey: ["dashboard-kubernetes", selectedCluster],
 
         queryFn: async () => {

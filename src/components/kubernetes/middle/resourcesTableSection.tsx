@@ -5,7 +5,7 @@ import { DataGrid, type GridColDef, type GridRowParams } from "@mui/x-data-grid"
 interface Props {
     rows: any[],
     columns: GridColDef[],
-    isLoading: false
+    isLoading: boolean
 }
 const ResourcesTableSection: React.FC<Props> = ({ rows, columns, isLoading }) => {
     const theme = useTheme()

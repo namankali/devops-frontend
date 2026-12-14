@@ -3,6 +3,7 @@ import {
     Chip,
     Stack,
     Typography,
+    useTheme,
 } from "@mui/material";
 import {
     AlertTriangle,
@@ -37,8 +38,8 @@ const IncidentImpactMap = ({
         levels.length > 0
             ? levels
             : (incident.affected_services?.length ?? 0) > 0
-              ? [["Unknown", incident.affected_services!] as [string, string[]]]
-              : [];
+                ? [["Unknown", incident.affected_services!] as [string, string[]]]
+                : [];
 
     const renderService = (serviceId: string) => {
         const parts = serviceId.split("/");
@@ -65,8 +66,8 @@ const IncidentImpactMap = ({
                 <Typography
                     sx={{
                         mt: 0.75,
-                        fontSize: 13,
-                        fontWeight: 700,
+                        fontSize: theme.typography.body1.fontSize,
+                        fontWeight: theme.typography.h6.fontWeight,
                         color: "#f8fafc",
                     }}
                 >
@@ -74,7 +75,7 @@ const IncidentImpactMap = ({
                 </Typography>
                 {namespace && (
                     <Typography
-                        sx={{ mt: 0.25, fontSize: 11, color: "#94a3b8" }}
+                        sx={{ mt: 0.25, fontSize: theme.typography.body1.fontSize, color: "#94a3b8" }}
                     >
                         Namespace: {namespace}
                     </Typography>
@@ -82,6 +83,7 @@ const IncidentImpactMap = ({
             </Box>
         );
     };
+    const theme = useTheme()
 
     return (
         <Box
@@ -101,7 +103,7 @@ const IncidentImpactMap = ({
             >
                 <Network size={19} color="#f87171" />
                 <Typography
-                    sx={{ color: "#f1f5f9", fontSize: 14, fontWeight: 800 }}
+                    sx={{ color: "#f1f5f9", fontSize: theme.typography.h5.fontSize, fontWeight: theme.typography.h5.fontWeight }}
                 >
                     Incident Impact Map
                 </Typography>
@@ -133,8 +135,8 @@ const IncidentImpactMap = ({
                 <Typography
                     sx={{
                         mt: 0.75,
-                        fontWeight: 800,
-                        fontSize: 13,
+                        fontWeight: theme.typography.h6.fontWeight,
+                        fontSize: theme.typography.body1.fontSize,
                         color: "#fee2e2",
                         overflowWrap: "anywhere",
                     }}
@@ -144,7 +146,7 @@ const IncidentImpactMap = ({
                 <Typography
                     sx={{
                         mt: 0.5,
-                        fontSize: 11,
+                        fontSize: theme.typography.body1.fontSize,
                         color: "#fca5a5",
                         overflowWrap: "anywhere",
                     }}
@@ -176,11 +178,10 @@ const IncidentImpactMap = ({
                                         index === 0
                                             ? "rgba(239, 68, 68, 0.1)"
                                             : "rgba(245, 158, 11, 0.1)",
-                                    border: `1px solid ${
-                                        index === 0
-                                            ? "rgba(239, 68, 68, 0.3)"
-                                            : "rgba(245, 158, 11, 0.3)"
-                                    }`,
+                                    border: `1px solid ${index === 0
+                                        ? "rgba(239, 68, 68, 0.3)"
+                                        : "rgba(245, 158, 11, 0.3)"
+                                        }`,
                                 }}
                             />
                         </Stack>
@@ -198,7 +199,7 @@ const IncidentImpactMap = ({
                 ))
             ) : (
                 <Typography
-                    sx={{ mt: 2, textAlign: "center", color: "#94a3b8", fontSize: 12 }}
+                    sx={{ mt: 2, textAlign: "center", color: "#94a3b8", fontSize: theme.typography.body1.fontSize }}
                 >
                     No affected-service levels were returned for this incident.
                 </Typography>

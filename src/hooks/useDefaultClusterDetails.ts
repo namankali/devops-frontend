@@ -1,8 +1,8 @@
-import { useQuery } from "@tanstack/react-query"
+import { useAppQuery } from "./useAppQuery"
 import Server from "../service/Server"
 
 export const useDefaultClusterDetails = () => {
-    return useQuery({
+    return useAppQuery({
         queryKey: ["default_cluster_details"],
         queryFn: async () => {
             const res = await Server.kubernetesDefaultCluster()

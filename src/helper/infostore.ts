@@ -1,23 +1,24 @@
-import { create } from "zustand"
-import Cookies from "js-cookie"
+import { create } from "zustand";
 
 type AuthState = {
-    token: string | null;
     isAuthenticated: boolean;
+    isLoading: boolean;
     setAuthenticated: (value: boolean) => void;
-    setToken: (token: string | null) => void;
-}
+    setLoading: (value: boolean) => void;
+};
 
 const useAuthStore = create<AuthState>((set) => ({
-    token: Cookies.get("x-access-token") || null,
-    isAuthenticated: !!Cookies.get("x-access-token"),
-    setAuthenticated: (value: boolean) => set({
-        isAuthenticated: value
-    }),
-    setToken: (token: string | null) => set({
-        token,
-        isAuthenticated: !!token
-    })
-}))
+    isAuthenticated: false,
+    isLoading: true,
 
-export default useAuthStore
+    setAuthenticated: (value) => set({
+        isAuthenticated: value,
+        isLoading: false
+    }),
+
+    setLoading: (value) => set({
+        isLoading: value
+    })
+}));
+
+export default useAuthStore;

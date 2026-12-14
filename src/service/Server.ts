@@ -7,8 +7,8 @@ import type { MainBranchBuildInfo, StartConvo } from "../helper/interfaces";
 import type { CreateDeploymentMappingPayload } from "../components/deploymentMapping/CustomAdd";
 
 export default class Server {
-    // static BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3001"
-    static BASE_URL = ""
+    static BASE_URL = import.meta.env.VITE_API_BASE_URL || "http://localhost:3001"
+    // static BASE_URL = ""
     static onLogout: (() => void) | null = null;
     static refreshPromise: Promise<any> | null = null
 
@@ -55,7 +55,7 @@ export default class Server {
                 responseData?.error?.payload?.message ??
                 "Something went wrong";
 
-            const isRefreshing = endpoint === "/api/users/refresh";
+            const isRefreshing = endpoint === "/api/users/v1/refresh";
 
             // Access token expired
             if (
@@ -97,6 +97,12 @@ export default class Server {
                 } catch (refreshError: any) {
                     this.refreshPromise = null;
 
+                    console.log("Removing authentication cookies 2", {
+                        endpoint,
+                        status,
+                        responseData
+                    });
+
                     Cookies.remove("x-access-token");
                     Cookies.remove("refresh-token");
 
@@ -108,6 +114,13 @@ export default class Server {
 
             // Session invalid / refresh expired
             if (status === 401 && responseData?.forceLogout) {
+
+                console.log("Removing authentication cookies 3", {
+                    endpoint,
+                    status,
+                    responseData
+                });
+
                 Cookies.remove("x-access-token");
                 Cookies.remove("refresh-token");
 

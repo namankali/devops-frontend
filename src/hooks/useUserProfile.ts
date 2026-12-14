@@ -1,8 +1,8 @@
-import { useQuery } from "@tanstack/react-query"
+import { useAppQuery } from "./useAppQuery"
 import Server from "../service/Server";
 
 export const UseUserProfile = (options: any = {}) => {
-    return useQuery({
+    return useAppQuery({
         queryKey: ["profile"],
         queryFn: async () => {
             const res = await Server.userProfile();
@@ -11,8 +11,6 @@ export const UseUserProfile = (options: any = {}) => {
         },
         enabled: options.enabled ?? true,
         staleTime: 5 * 60 * 1000,
-        retry: false,
-        refetchOnWindowFocus: false,
         refetchOnReconnect: false,
         refetchOnMount: false
     })

@@ -17,6 +17,7 @@ import {
     TableHead,
     TableRow,
     Typography,
+    useTheme,
 } from "@mui/material";
 import { X, Plus, RefreshCw } from "lucide-react";
 import Server from "../../service/Server";
@@ -32,6 +33,7 @@ export interface DeploymentTargetMapping {
     cluster_name?: string;
     service_id: string;
     is_active: boolean;
+    repo_name: string
 }
 
 interface Props {
@@ -45,6 +47,7 @@ const DeploymentMappingsDialog: React.FC<Props> = ({
     onClose,
     onAddMapping,
 }) => {
+    const theme = useTheme()
     const [mappings, setMappings] = useState<DeploymentTargetMapping[]>([]);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
@@ -111,12 +114,12 @@ const DeploymentMappingsDialog: React.FC<Props> = ({
                 }}
             >
                 <Box>
-                    <Typography variant="h6" fontWeight={800}>
+                    <Typography variant="h6" fontSize={theme.typography.h5.fontSize} fontWeight={800}>
                         Deployment Mappings
                     </Typography>
 
                     <Typography
-                        sx={{ color: "#94a3b8", fontSize: 13, mt: 0.5 }}
+                        sx={{ color: "#94a3b8", fontSize: theme.typography.h6.fontSize, mt: 0.5 }}
                     >
                         Manage workflow deployment targets across your clusters.
                     </Typography>
@@ -143,11 +146,11 @@ const DeploymentMappingsDialog: React.FC<Props> = ({
                     }}
                 >
                     <Box>
-                        <Typography fontWeight={700}>
+                        <Typography fontWeight={700} fontSize={theme.typography.h6.fontSize}>
                             Current mappings
                         </Typography>
                         <Typography
-                            sx={{ color: "#94a3b8", fontSize: 12, mt: 0.5 }}
+                            sx={{ color: "#94a3b8", fontSize: theme.typography.body1.fontSize, mt: 0.5 }}
                         >
                             {mappings.length} target
                             {mappings.length === 1 ? "" : "s"} configured
@@ -237,7 +240,7 @@ const DeploymentMappingsDialog: React.FC<Props> = ({
                         <Typography
                             sx={{
                                 color: "#94a3b8",
-                                fontSize: 13,
+                                fontSize: theme.typography.body1.fontSize,
                                 mt: 1,
                                 mb: 2,
                             }}
@@ -285,6 +288,7 @@ const DeploymentMappingsDialog: React.FC<Props> = ({
                                                 color: "#94a3b8",
                                                 borderColor: "#263449",
                                                 fontWeight: 700,
+                                                fontSize: theme.typography.body1.fontSize,
                                                 whiteSpace: "nowrap",
                                             }}
                                         >
@@ -311,7 +315,7 @@ const DeploymentMappingsDialog: React.FC<Props> = ({
                                     >
                                         <TableCell sx={{ color: "#e2e8f0" }}>
                                             {mapping.repository_name ??
-                                                `Repository #${mapping.repository_id}`}
+                                                `${mapping.repo_name}`}
                                         </TableCell>
 
                                         <TableCell sx={{ color: "#cbd5e1" }}>
@@ -340,7 +344,7 @@ const DeploymentMappingsDialog: React.FC<Props> = ({
                                             sx={{
                                                 color: "#cbd5e1",
                                                 fontFamily: "monospace",
-                                                fontSize: 12,
+                                                fontSize: theme.typography.body2.fontSize,
                                             }}
                                         >
                                             {mapping.service_id}

@@ -1,8 +1,8 @@
-import { useQuery } from "@tanstack/react-query"
+import { useAppQuery } from "./useAppQuery"
 import Server from "../service/Server"
 
 export const UseKubernetesEvents = (namespace: string, provider?: string, env?: string) => {
-    return useQuery({
+    return useAppQuery({
         queryKey: ["event-details", namespace, provider, env],
         queryFn: async () => {
             const res = await Server.kubernetesEventsDetails(namespace, provider, env)

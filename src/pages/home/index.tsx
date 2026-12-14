@@ -293,7 +293,7 @@ const Home: React.FC = () => {
                 id: pipeline_id,
                 icon: isFailure ? AlertTriangle : isSuccess ? CircleCheck : CircleX,
                 title: isFailure
-                    ? `${pipeline.repository} pipeline failed${pipeline.consecutive_failures > 1 ? `(${pipeline.consecutive_failures} consecutive failures)` : ""}.`
+                    ? `${pipeline.repository} pipeline failed${pipeline.consecutive_failures > 1 ? `  (${pipeline.consecutive_failures} consecutive failures)` : ""}.`
                     : isSuccess
                         ? `${pipeline.repository} pipeline run #${pipeline.latest_run_number} succeeded.`
                         : `${pipeline.repository} pipeline status: ${pipeline.status}.`,
@@ -1842,8 +1842,8 @@ const Home: React.FC = () => {
                 >
                     <Network size={20} color="#f87171" />
                     <Box sx={{ flex: 1, minWidth: 0 }}>
-                        <Typography fontWeight={800}>Incident Impact Graph</Typography>
-                        <Typography sx={{ fontSize: 12, color: "#94a3b8" }}>
+                        <Typography fontWeight={800} fontSize={theme.typography.h5.fontSize}>Incident Impact Graph</Typography>
+                        <Typography sx={{ fontSize: theme.typography.body1.fontSize, color: "#94a3b8" }}>
                             Explore affected services and impact levels
                         </Typography>
                     </Box>

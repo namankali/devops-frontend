@@ -1,9 +1,9 @@
 import Server from "../service/Server";
 import type { BuildDuration } from "../helper/types";
-import { useQuery } from "@tanstack/react-query";
+import { useAppQuery } from "./useAppQuery";
 
 const useBuildDurationChart = () => {
-  return useQuery({
+  return useAppQuery({
     queryKey: ["build_duration_chart"],
     queryFn: async () => {
       const res = await Server.buildDurationChart();

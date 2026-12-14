@@ -1,8 +1,8 @@
-import { useQuery } from "@tanstack/react-query"
+import { useAppQuery } from "./useAppQuery"
 import Server from "../service/Server"
 
 export const useEnvironments = () => {
-    return useQuery({
+    return useAppQuery({
         queryKey: ["environments"],
         queryFn: async () => {
             const res = await Server.environmentInfo()
