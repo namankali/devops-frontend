@@ -514,7 +514,7 @@ const Home: React.FC = () => {
                 background:
                     "radial-gradient(circle at top left, #10233f 0%, #07111f 38%, #050b14 100%)",
 
-                p: { xs: 2, md: 3 },
+                p: { xs: 2, md: 2 },
 
                 display: "flex",
                 flexDirection: "column",
@@ -711,6 +711,7 @@ const Home: React.FC = () => {
                         flexDirection: "column",
                         gap: 2,
                         minHeight: 0,
+                        height: "100%"
                     }}
                 >
                     {/* =================================================
@@ -730,22 +731,15 @@ const Home: React.FC = () => {
 
                     <Card
                         sx={{
-                            // flexShrink: 0,
-                            flex: 1,
-                            background:
-                                "rgba(15, 23, 42, 0.8)",
-
-                            border: "1px solid #1e293b",
-
-                            color: "#e5e7eb",
-
-                            borderRadius: 3,
-
+                            flex: "1 1 0",
                             minHeight: 280,
-
+                            minWidth: 0,
+                            background: "rgba(15, 23, 42, 0.8)",
+                            border: "1px solid #1e293b",
+                            color: "#e5e7eb",
+                            borderRadius: 3,
                             display: "flex",
                             flexDirection: "column",
-
                             overflow: "hidden",
                         }}
                     >
@@ -849,19 +843,25 @@ const Home: React.FC = () => {
 
                                     flex: 1,
 
-                                    scrollbarWidth: "thin",
-
                                     "&::-webkit-scrollbar": {
-                                        height: 6,
-                                        width: 6,
+                                        width: "7px",
                                     },
 
-                                    "&::-webkit-scrollbar-thumb":
-                                    {
-                                        background:
-                                            "#334155",
-                                        borderRadius: 10,
+                                    "&::-webkit-scrollbar-track": {
+                                        background: "rgba(255,255,255,0.04)",
+                                        borderRadius: "10px",
                                     },
+
+                                    "&::-webkit-scrollbar-thumb": {
+                                        background: "rgba(148,163,184,0.35)",
+                                        borderRadius: "10px",
+                                        "&:hover": {
+                                            background: "rgba(148,163,184,0.6)",
+                                        },
+                                    },
+
+                                    scrollbarWidth: "thin",
+                                    scrollbarColor: "rgba(148,163,184,0.4) transparent",
                                 }}
                             >
                                 <Box

@@ -146,8 +146,8 @@ export default class Server {
 
     static async signout(): Promise<any> {
         return this.makeRequest<LoginResponse>(
-            "post",
-            "/api/users/v1/logout",
+            "patch",
+            "/api/users/v1/signout",
         );
     }
 

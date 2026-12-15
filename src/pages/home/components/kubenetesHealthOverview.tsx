@@ -29,7 +29,7 @@ export const KubernetesOverview: React.FC<KubernetesOverviewProps> = ({
     return (
         <Card
             sx={{
-                flex: 1,
+                flex: "2 1 0",
                 minHeight: 0,
                 display: "flex",
                 flexDirection: "column",
